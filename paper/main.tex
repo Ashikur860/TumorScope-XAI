@@ -1,0 +1,294 @@
+% =========================================================================
+% ICTRI 2026 Official LaTeX Paper Template (Overleaf Zero-Timeout Ready)
+% International Conference on Technology Research & Innovation (ICTRI 2026)
+% Organizer: UpSkill Scholarly | New York, USA
+% Compile: pdflatex x 2 (Zero-Biber pure-LaTeX2e citation engine)
+% =========================================================================
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+\usepackage[letterpaper,top=0.75in,bottom=0.80in,left=0.625in,right=0.625in,columnsep=0.25in,headheight=13pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,tabularx,amsmath,array}
+\usepackage{xcolor,fancyhdr,titlesec,caption,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}\urlstyle{same}
+
+% Muted gray color matching ICTRI 2026 Word template (#444444)
+\definecolor{ictrimuted}{HTML}{444444}
+
+% -------------------------------------------------------------------------
+% Pure-LaTeX2e IEEE Numbered Citation Engine (2-pass pdflatex only, 0 Biber)
+% Canonical BibTeX entries are stored in ref.bib.
+% Usage: \icite{key} -> [1], \icite{key1,key2} -> [1], [2], \iciterange{k1}{k2} -> [1]--[4]
+% -------------------------------------------------------------------------
+\makeatletter
+\newcommand{\defbibentry}[2]{\@namedef{bibnum@#1}{#2}}
+\DeclareRobustCommand{\icite}[1]{%
+  \def\bibsep{}%
+  \@for\@k:=#1\do{\bibsep[\hyperlink{bib:\@k}{\@nameuse{bibnum@\@k}}]\def\bibsep{, }}%
+}
+\DeclareRobustCommand{\iciterange}[2]{%
+  [\hyperlink{bib:#1}{\@nameuse{bibnum@#1}}]--[\hyperlink{bib:#2}{\@nameuse{bibnum@#2}}]%
+}
+\makeatother
+
+% Register citation numbers matching the References list below
+\defbibentry{louis2021}{1}
+\defbibentry{deepak2019}{2}
+\defbibentry{sajjad2019}{3}
+\defbibentry{kapoor2023}{4}
+\defbibentry{geirhos2020}{5}
+\defbibentry{selvaraju2017}{6}
+\defbibentry{sundararajan2017}{7}
+\defbibentry{tjoa2021}{8}
+\defbibentry{pcos2026}{9}
+\defbibentry{skin2026}{10}
+\defbibentry{ganglion2026}{11}
+\defbibentry{deepstrokeguard2026}{12}
+\defbibentry{he2016}{13}
+\defbibentry{tan2019}{14}
+\defbibentry{huang2017}{15}
+\defbibentry{cogniguard2026}{16}
+\defbibentry{nickparvar2021}{17}
+\defbibentry{cheng2015}{18}
+\defbibentry{zuiderveld1994}{19}
+\defbibentry{dalal2005}{20}
+\defbibentry{ojala2002}{21}
+\defbibentry{haralick1973}{22}
+\defbibentry{cortes1995}{23}
+\defbibentry{breiman2001}{24}
+\defbibentry{friedman2001}{25}
+\defbibentry{cover1967}{26}
+\defbibentry{codemixed2026}{27}
+
+% -------------------------------------------------------------------------
+% Page Headers & Footers (Matching ICTRI_2026_Paper_Template v4.docx)
+% -------------------------------------------------------------------------
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Page 1 style: Conference header on left, Copyright on left + centered page 1
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyhead[L]{\fontsize{8}{10}\selectfont\textit{\textcolor{ictrimuted}{2026 International Conference on Technology Research \& Innovation (ICTRI 2026), New York, USA}}}%
+    \fancyfoot[L]{\fontsize{8}{10}\selectfont\textcolor{ictrimuted}{\textcopyright UpSkill Scholarly (ICTRI 2026)}}%
+  \fancyfoot[C]{\fontsize{8}{10}\selectfont\textcolor{ictrimuted}{\thepage}}%
+}
+
+% Pages 2+ style: Conference header on left, centered page number only
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8}{10}\selectfont\textit{\textcolor{ictrimuted}{2026 International Conference on Technology Research \& Innovation (ICTRI 2026), New York, USA}}}
+\fancyfoot[C]{\fontsize{8}{10}\selectfont\textcolor{ictrimuted}{\thepage}}
+
+% -------------------------------------------------------------------------
+% IEEE Typography, Headings, Captions & Spacing
+% -------------------------------------------------------------------------
+\setlength{\parindent}{0.18in}
+\setlength{\parskip}{0pt}
+
+% Section (Level 1): Centered 10pt Small Caps Roman Numerals
+\titleformat{\section}[block]
+  {\normalfont\fontsize{10}{12}\selectfont\centering\scshape}
+  {\thesection.}
+  {0.45em}
+  {}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+\renewcommand{\thesection}{\Roman{section}}
+
+% Subsection (Level 2): Left-aligned 10pt Italic Letters
+\titleformat{\subsection}[block]
+  {\normalfont\fontsize{10}{12}\selectfont\itshape\raggedright}
+  {\thesubsection.}
+  {0.4em}
+  {}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 1pt}{2pt plus 1pt}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+% Captions: 8pt IEEE style
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{TABLE}
+\captionsetup[figure]{font={footnotesize},labelfont={normalfont},labelsep=period,justification=centering,skip=4pt}
+\captionsetup[table]{font={footnotesize,sc},labelfont={normalfont},labelsep=newline,justification=centering,skip=3pt}
+\renewcommand{\thetable}{\Roman{table}}
+
+% -------------------------------------------------------------------------
+% Document Content (Single main.tex — Edit Sections Directly Below)
+% -------------------------------------------------------------------------
+
+\begin{document}
+\twocolumn[{
+  \begin{center}
+    {\fontsize{22}{25}\selectfont TumorScope-XAI: Leakage-Aware Brain Tumor MRI Classification with Duplicate-Cluster Auditing and Explanation-Consistency Analysis\par}
+    \vspace{7pt}
+    {\fontsize{11}{13}\selectfont Md. Ashikur Rahaman\\textsuperscript{1}\par}
+    \vspace{4pt}
+    {\fontsize{9}{11}\selectfont \textit{\textsuperscript{1}Department of Computer Science and Engineering, Daffodil International University, Dhaka, Bangladesh}\\
+    Corresponding author: Ashikur241-15-128@diu.edu.bd\par}
+    \vspace{4pt}
+\thispagestyle{firstpage}
+
+\noindent{\fontsize{9}{11}\selectfont \textbf{\textit{Abstract---}} \textbf{Brain tumor classification from magnetic resonance imaging (MRI) is a widely studied computer-aided diagnosis task, yet public benchmarks assembled from multiple sources are rarely audited for duplicate images, near-duplicate leakage, or explanation reliability. We present a leakage-aware, explainable benchmark for four-class brain tumor MRI classification (glioma, meningioma, pituitary tumor, no tumor) using a public secondary dataset of 7,200 images combined from figshare, SARTAJ, and Br35H sources. An integrity audit found 187 exact duplicates, leaving 7,013 unique images grouped into 4,903 perceptual-hash clusters; whole clusters were assigned to a single stratified split (train 4,909, validation 1,052, test 1,052), with zero exact-hash and zero cluster overlap verified programmatically. Images were median-smoothed, contrast-enhanced with CLAHE, and resized. Five machine-learning baselines on HOG, LBP, GLCM, and intensity features (logistic regression, SVM, random forest, gradient boosting, KNN) were compared with four transfer-learned deep networks (ResNet50, ResNet18, EfficientNet-B0, DenseNet121) and their probability ensemble. On the held-out test set, the ensemble reached 94.87\% accuracy, 94.84\% macro precision, 94.93\% macro recall, 94.86\% macro F1-score, and macro ROC-AUC 0.995; the best single deep model (ResNet50) reached 95.06\% and the best classical baseline (SVM (RBF)) 92.49\%. As our novelty, we audit explanation consistency between Grad-CAM and Integrated Gradients on 60 test images (mean Spearman agreement -0.17, top-20\% overlap IoU 0.09) with deletion-faithfulness testing, showing that two standard explanations can disagree substantially even when predictions are correct. Because the dataset has no patient identifiers, scanner metadata, or external validation, these results are benchmark performance only, not clinical diagnostic performance.}}\par\vspace{4pt}
+\noindent{\fontsize{9}{11}\selectfont \textbf{\textit{Index Terms---}} \textbf{Brain tumor, MRI classification, deep learning, explainable AI, Grad-CAM, Integrated Gradients, data leakage, duplicate detection, medical image classification, ICTRI 2026.}}\par\vspace{6pt}
+
+\section{Introduction}
+Brain tumors are abnormal growths of cells within the skull whose type, grade, and location determine treatment and prognosis; the 2021 WHO classification of central nervous system tumors integrates histological and molecular features into diagnosis \icite{louis2021}. Magnetic resonance imaging (MRI) is the principal non-invasive modality for detecting and characterizing such tumors, and automated classification of MRI slices into glioma, meningioma, pituitary tumor, and no-tumor categories could support triage and second-opinion workflows where specialist neuroradiology is scarce. Deep transfer learning has reported very high accuracy on public brain MRI collections: Deepak and Ameer reached 98\% mean accuracy for three tumor classes with patient-level cross-validation on figshare data \icite{deepak2019}, and Sajjad et al. reported strong multi-grade classification with extensive augmentation \icite{sajjad2019}.
+
+Such numbers deserve scrutiny when a benchmark is assembled from several web-distributed sources. If identical or near-identical images appear in both training and test data, a model can score by memorization rather than generalization; data leakage of this kind is a documented reproducibility problem across machine learning \icite{kapoor2023}. A subtler failure is shortcut learning, where acquisition, framing, or intensity cues correlated with the label substitute for pathology \icite{geirhos2020}. A second, often ignored question is whether explanations of a correct prediction agree with each other: Grad-CAM \icite{selvaraju2017} and Integrated Gradients \icite{sundararajan2017} are both routinely shown as evidence that a medical model 'looks at the right place', yet medical XAI requires validation beyond plausible heatmaps \icite{tjoa2021}. Our group has applied leakage-aware auditing to PCOS ultrasound \icite{pcos2026}, skin lesion imaging with explanation-consistency auditing \icite{skin2026}, and ganglion cyst ultrasound \icite{ganglion2026}, and explainable deep learning to brain stroke detection \icite{deepstrokeguard2026}; this paper extends that protocol to brain tumor MRI.
+
+We ask: after exact deduplication and near-duplicate cluster control, how well do classical and deep models classify a popular four-class brain tumor MRI benchmark, and do two standard explanation methods agree on correctly classified cases? Our contributions are:
+
+\noindent\textbullet\hspace{0.6em}An audit of a 7,200-image public brain tumor MRI dataset quantifying exact duplicates, perceptual-hash near-duplicate clusters (including mixed-label clusters), and class-dependent intensity and dimension differences.\par
+\noindent\textbullet\hspace{0.6em}A duplicate-cluster-aware stratified split with verified zero exact-hash and zero cluster overlap, used identically for five machine-learning baselines, four transfer-learned deep networks, and their ensemble.\par
+\noindent\textbullet\hspace{0.6em}An explanation-consistency audit comparing Grad-CAM and Integrated Gradients by rank agreement, top-region overlap, and deletion faithfulness on correctly classified test images.\par
+\noindent\textbullet\hspace{0.6em}Honest reporting of benchmark limits: no patient identifiers, no scanner metadata, no external validation, and therefore no clinical performance claim.\par
+\section{Related Work}
+\subsection{Brain Tumor MRI Classification}
+Transfer learning dominates this task because labelled MRI collections are small relative to natural-image corpora. Deepak and Ameer extracted GoogLeNet features for glioma, meningioma, and pituitary classification on the figshare dataset, reporting 98\% mean accuracy under patient-level five-fold cross-validation \icite{deepak2019}. Sajjad et al. combined tumor segmentation, augmentation, and a fine-tuned VGG19 for multi-grade classification \icite{sajjad2019}. Residual networks \icite{he2016}, EfficientNet \icite{tan2019}, and DenseNet \icite{huang2017} are common backbones; we benchmark all three families plus a lightweight ResNet18 under one leakage-controlled protocol, alongside handcrafted-feature baselines that remain competitive on curated benchmarks.
+
+\subsection{Leakage, Duplicates, and Explanation Reliability}
+Kapoor and Narayanan found leakage in hundreds of papers across 17 fields, inflating reported performance \icite{kapoor2023}; Geirhos et al. showed deep networks readily exploit shortcut cues \icite{geirhos2020}. In our companion studies, duplicate auditing reduced a PCOS ultrasound collection from 3,856 files to 1,921 unique images and exposed class-disjoint framing confounds \icite{pcos2026}, while mask-guided skin lesion classification remained honestly below a 90\% target under lesion-disjoint splitting \icite{skin2026}. For explanations, Grad-CAM localizes class-discriminative regions from final convolutional maps \icite{selvaraju2017}, whereas Integrated Gradients attributes predictions to input pixels along a path from a baseline \icite{sundararajan2017}; Tjoa and Guan caution that medical XAI must be validated, not merely visualized \icite{tjoa2021}. We therefore quantify agreement and faithfulness instead of presenting heatmaps alone, following the explanation-auditing approach of our skin lesion and ganglion cyst studies \icite{skin2026}, \icite{ganglion2026} and the leakage-resistant design of CogniGuard-ML \icite{cogniguard2026}.
+
+\section{Dataset And Exploratory Analysis}
+\subsection{Source, Labels, and Integrity Audit}
+We used the public secondary Brain Tumor MRI Dataset distributed on Kaggle by Nickparvar \icite{nickparvar2021}, which combines images from the figshare brain tumor dataset \icite{cheng2015}, the SARTAJ dataset, and Br35H into four classes: glioma, meningioma, pituitary tumor, and no tumor (1,800 images per class as distributed; 5,600 training and 1,600 testing files). The glioma class was taken from figshare because of mislabelling identified in SARTAJ glioma images. No patient identifiers, scanner, site, age, or histopathological reference data are provided, so the unit of analysis is an image, not a patient, and patient-level independence cannot be verified. Figure 1 shows examples after preprocessing.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_samples.png}
+\caption{Example preprocessed MRI images (two per class): glioma, meningioma, no tumor, pituitary.}
+\end{figure}
+
+MD5 hashing found 187 exact duplicate files; removing them leaves 7,013 unique images (glioma 1,786, meningioma 1,784, no tumor 1,681, pituitary 1,762; Fig. 2(a)). Exact deduplication is insufficient because resized or recompressed copies can remain: we computed 64-bit perceptual hashes (pHash) and clustered images with Hamming distance at most 4, obtaining 4,903 clusters (largest size 19; 18 clusters contain more than one label, indicating near-identical images distributed under different classes or highly similar slices). Rather than deleting near neighbors, which could remove genuinely distinct slices, we kept every unique image and assigned each whole cluster to a single split.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_eda.png}
+\caption{EDA: (a) class counts as distributed and after exact deduplication; (b) final cluster-aware split; (c) mean-intensity and (d) aspect-ratio distributions by class.}
+\end{figure}
+
+\subsection{Class-Dependent Acquisition Differences}
+EDA shows class-dependent acquisition signatures (Fig. 2(c)-(d)). Mean grayscale intensity differs markedly by class (glioma 34.5, meningioma 44.6, no tumor 61.7, pituitary 49.1), consistent with different source collections, cropping, and background conventions per class. The number of distinct image dimensions also differs (glioma 62, meningioma 126, no tumor 250, pituitary 27), reflecting the multi-source assembly. Resizing to a common square removes explicit dimension cues but not differences in field of view, texture scale, or intensity. These confounds bound how far internal accuracy can be generalized.
+
+\begin{table}[!t]\caption{Dataset Audit And Final Split}\centering\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Stage & Glioma & Meningioma & No tumor & Pituitary & Total \\
+\midrule
+As distributed & 1,800 & 1,800 & 1,800 & 1,800 & 7,200 \\
+After exact dedup & 1,786 & 1,784 & 1,681 & 1,762 & 7,013 \\
+Train & 1,250 & 1,248 & 1,177 & 1,234 & 4,909 \\
+Validation & 268 & 268 & 252 & 264 & 1,052 \\
+Test & 268 & 268 & 252 & 264 & 1,052 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Final Split}
+The 7,013 unique images were divided into stratified train, validation, and test sets (about 70/15/15) respecting pHash clusters, with seed 42 (Table I, Fig. 2(b)). The test set was not used for preprocessing statistics, feature scaling, PCA fitting, model selection, or early stopping; validation data served early stopping and best-model selection. We verified programmatically that no pHash cluster and no exact MD5 hash spans more than one split (zero overlap for both).
+
+\section{Methodology}
+Experiments ran on a CPU-only Linux environment (Python 3.12, PyTorch, scikit-learn) with fixed seeds; split lists, audit outputs, probabilities, and scripts accompany the paper as supplementary material. The pipeline is: integrity and duplicate audit, cluster-aware split, preprocessing, classical and deep modelling under identical splits, ensembling, and explanation-consistency auditing.
+
+\subsection{Preprocessing and Augmentation}
+Each image was converted to grayscale, smoothed with a 5x5 median filter, enhanced with contrast-limited adaptive histogram equalization (CLAHE; clip limit 2.0, 8x8 tiles) \icite{zuiderveld1994}, and resized by area interpolation to 128x128 for machine learning and 128x128 for deep networks (Fig. 3). These are per-image operations; no statistics were estimated from validation or test images. Deep training used on-the-fly augmentation (horizontal flip, rotation within $\pm$12 degrees, zoom 0.9-1.1, brightness/contrast jitter); validation and test images were not augmented except horizontal-flip test-time augmentation (TTA) for final deep probabilities.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_preproc.png}
+\caption{Preprocessing: original, median smoothing, CLAHE enhancement, resize.}
+\end{figure}
+
+\subsection{Handcrafted Features and Machine-Learning Baselines}
+Five baselines used handcrafted descriptors from 128x128 images: histogram of oriented gradients (HOG) \icite{dalal2005}, local binary pattern (LBP) histograms \icite{ojala2002} at radii 1 and 2, gray-level co-occurrence matrix (GLCM) features \icite{haralick1973} (contrast, dissimilarity, homogeneity, energy, correlation, angular second moment; two distances, four angles), plus intensity statistics and a 16-bin histogram. Features were standardized with training-set statistics; logistic regression, SVM, and KNN additionally used PCA with 200 components fitted on training data, while random forest and gradient boosting used the standardized original features. The baselines were (i) logistic regression with balanced class weights, (ii) SVM with radial-basis-function kernel (C=10) \icite{cortes1995}, (iii) random forest with 500 trees \icite{breiman2001}, (iv) histogram-based gradient boosting \icite{friedman2001}, and (v) distance-weighted KNN (k=7) \icite{cover1967}.
+
+\subsection{Deep Learning and Ensemble}
+Four ImageNet-pretrained networks were fine-tuned: ResNet50 and ResNet18 \icite{he2016}, EfficientNet-B0 \icite{tan2019}, and DenseNet121 \icite{huang2017}. Grayscale images were replicated to three channels and normalized with ImageNet statistics; each head used dropout (0.3) and a four-class linear layer. Training ran in two phases: head only for one epoch (AdamW, learning rate 0.001), then the final backbone stage unfrozen with the head for up to five epochs (0.0001, cosine decay, weight decay 0.0001, early stopping on validation loss, patience 2), with class-weighted cross-entropy, label smoothing 0.05, and batch size 32; the best-validation checkpoint was restored for testing. The proposed ensemble probability is the unweighted mean of the four TTA probabilities, avoiding learned ensemble weights as another overfitting pathway. Metrics are accuracy and macro-averaged precision, recall, specificity, and F1-score, with macro one-versus-rest ROC-AUC, computed once on the held-out test set.
+
+\subsection{Explanation-Consistency Audit (Novelty)}
+Explanations were generated for the deep model with the best validation accuracy (ResNet50) using Grad-CAM \icite{selvaraju2017} from the final convolutional stage and Integrated Gradients \icite{sundararajan2017} with 24 interpolation steps from a zero baseline. On 60 correctly classified test images (stratified by class), we quantified (i) Spearman rank correlation between the two saliency maps, (ii) intersection-over-union of their top-20\% most salient pixels, and (iii) deletion faithfulness: the area under the predicted-class probability curve as the most salient pixels are progressively masked (lower is more faithful). This turns explanation inspection from anecdote into a measurable audit, as in our skin lesion study \icite{skin2026}.
+
+\section{Results And Discussion}
+\subsection{Machine-Learning, Deep, and Ensemble Results}
+Table II and Fig. 4(c) report held-out test performance. The best classical baseline (SVM (RBF)) reached 92.49\% accuracy, showing that handcrafted texture and shape features already separate much of this curated benchmark. Deep models performed better: ResNet50 95.06\%, ResNet18 94.20\%, EfficientNet-B0 91.16\%, DenseNet121 92.97\% accuracy. The proposed ensemble reached 94.87\% accuracy, 94.84\% macro precision, 94.93\% macro recall, 98.29\% macro specificity, 94.86\% macro F1-score, and macro ROC-AUC 0.995, exceeding the 90\% level on this duplicate-controlled benchmark. Validation curves (Fig. 4(a)-(b)) show rapid convergence, consistent with strong pretrained features. Per-class test recall for the ensemble was glioma 94.03\%, meningioma 88.81\%, no tumor 98.02\%, and pituitary 98.86\% (Fig. 5).
+
+\begin{table}[!t]\caption{Held-Out Test Results For All Models (\%)}\centering\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Model & Acc. & Prec. & Rec. & Spec. & F1 & AUC \\
+\midrule
+Logistic Regression & 82.51 & 82.30 & 82.68 & 94.16 & 82.42 & 0.957 \\
+SVM (RBF) & 92.49 & 92.54 & 92.59 & 97.50 & 92.44 & 0.988 \\
+Random Forest & 88.02 & 88.29 & 88.18 & 96.01 & 87.98 & 0.976 \\
+Gradient Boosting & 91.16 & 91.33 & 91.28 & 97.06 & 91.14 & 0.985 \\
+KNN & 87.17 & 87.08 & 87.31 & 95.71 & 87.00 & 0.960 \\
+ResNet50 & 95.06 & 95.06 & 95.10 & 98.35 & 95.05 & 0.994 \\
+ResNet18 & 94.20 & 94.18 & 94.26 & 98.07 & 94.20 & 0.994 \\
+EfficientNet-B0 & 91.16 & 91.24 & 91.29 & 97.05 & 91.08 & 0.987 \\
+DenseNet121 & 92.97 & 92.98 & 93.06 & 97.65 & 92.92 & 0.991 \\
+Ensemble (proposed) & 94.87 & 94.84 & 94.93 & 98.29 & 94.86 & 0.995 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_training_metric.png}
+\caption{Deep-model (a) validation loss and (b) validation accuracy by epoch; (c) test accuracy for all models (dashed line: 90\%).}
+\end{figure}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_confusion_roc.png}
+\caption{Held-out test confusion matrices (ensemble; SVM) and ensemble one-versus-rest ROC curves. Gl=glioma, Me=meningioma, No=no tumor, Pi=pituitary.}
+\end{figure}
+
+\subsection{Ablations}
+Two ablations test design choices. First, the unweighted ensemble (94.87\%) did not exceed the best single deep model (ResNet50, 95.06\%) on the test set, differing by 0.19 percentage points; we report this honestly rather than selecting ensemble weights on test data, and note the ensemble remained above the other three deep models. Second, removing preprocessing (median smoothing and CLAHE) for the SVM baseline changed test accuracy from 92.49\% to 92.78\%, quantifying the preprocessing contribution for handcrafted features. Neither ablation used test data for selection; both were specified before evaluation.
+
+\subsection{Explanation-Consistency Audit}
+Figure 6 shows Grad-CAM and Integrated Gradients for representative test cases from ResNet50. Quantitatively, the two explanations agreed poorly: mean Spearman correlation -0.17 and mean top-20\% IoU 0.09 across 60 correctly classified images. Deletion faithfulness favoured Grad-CAM (mean deletion AUC 0.454 for Grad-CAM vs. 0.545 for Integrated Gradients; lower is more faithful). The practical message is that a single heatmap is weak evidence of correct reasoning: two standard, defensible explanations of the same correct prediction highlight substantially different pixels, so explanation claims in brain tumor MRI studies should report agreement and faithfulness, not only selected overlays \icite{tjoa2021}.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_xai.png}
+\caption{Grad-CAM and Integrated Gradients from ResNet50 for representative test cases (true/predicted class and probability shown).}
+\end{figure}
+
+\subsection{Comparison With Prior Work}
+Deepak and Ameer reported 98\% mean accuracy for three classes under patient-level cross-validation on figshare data \icite{deepak2019}; Sajjad et al. reported strong results with segmentation-guided augmentation \icite{sajjad2019}. Our four-class, duplicate-cluster-controlled ensemble result is in a comparable range but is not directly comparable: the class set includes no-tumor images from a different source, splits are image-cluster-level rather than patient-level (identifiers are unavailable), and class-dependent intensity and dimension signatures remain. As in our PCOS benchmark \icite{pcos2026}, high internal accuracy on a multi-source collection partly reflects curation separability. The contribution here is the audited protocol and explanation-consistency analysis, not a claim to outperform patient-level validated systems.
+
+\section{Limitations}
+Several limitations are decisive. This is a single public secondary dataset assembled from three sources, with no patient identifiers, scanner or site metadata, demographics, or histopathological reference standard; labels cannot be verified, and 18 mixed-label near-duplicate clusters suggest some label noise or near-identical slices under different classes. Deduplication and pHash grouping cannot guarantee patient-level independence, since slices from one patient may differ enough to fall in different clusters. Class-dependent intensity, dimension, and framing differences create shortcut risk \icite{geirhos2020}, so internal performance likely overestimates performance under uniform acquisition. No external validation was performed, explanations were not compared with expert tumor annotations (none are provided), and the explanation audit covers one model and correctly classified cases. These models are research benchmarks only and must not be used for patient diagnosis, triage, or treatment decisions.
+
+\section{Conclusion And Future Work}
+We presented TumorScope-XAI, a leakage-aware and explainable four-class brain tumor MRI benchmark. Auditing 7,200 distributed images removed 187 exact duplicates and grouped 7,013 unique images into 4,903 perceptual-hash clusters for a verified zero-overlap split. Five machine-learning baselines, four transfer-learned deep networks, and their ensemble were compared under identical conditions; the ensemble reached 94.87\% test accuracy and 94.86\% macro F1-score (macro ROC-AUC 0.995). The explanation-consistency audit showed poor agreement between Grad-CAM and Integrated Gradients (Spearman -0.17, top-20\% IoU 0.09), cautioning against single-heatmap evidence. Future work should use multi-site, patient-level data with uniform acquisition and expert annotations, external test sites, calibration and subgroup analysis, and explanation evaluation against tumor masks. Related leakage-aware and explainable healthcare studies by our group cover stroke detection \icite{deepstrokeguard2026}, cognitive decline risk \icite{cogniguard2026}, and text classification \icite{codemixed2026}. Only with external patient-level validation can brain tumor MRI classification move toward clinical usefulness.
+
+\subsection{Ethics and Data Availability}
+This study used only public, secondary, de-identified images as distributed \icite{nickparvar2021}; no new patient data were collected and no individual can be identified. It is research benchmarking only, not a clinical diagnostic device or medical advice. The dataset remains available from its Kaggle source; audit outputs, split lists, metrics, probabilities, and scripts accompanying this paper document the exact deduplication and evaluation protocol.
+
+\section*{References}
+\fontsize{8}{10}\selectfont
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:louis2021}{}[1] D. N. Louis et al., ``The 2021 WHO classification of tumors of the central nervous system: A summary," Neuro-Oncology, vol. 23, no. 8, pp. 1231-1251, 2021, doi: 10.1093/neuonc/noab106.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:deepak2019}{}[2] S. Deepak and P. M. Ameer, ``Brain tumor classification using deep CNN features via transfer learning," Computers in Biology and Medicine, vol. 111, art. no. 103345, 2019, doi: 10.1016/j.compbiomed.2019.103345.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:sajjad2019}{}[3] M. Sajjad, S. Khan, K. Muhammad, W. Wu, A. Ullah, and S. W. Baik, ``Multi-grade brain tumor classification using deep CNN with extensive data augmentation," Journal of Computational Science, vol. 30, pp. 174-182, 2019, doi: 10.1016/j.jocs.2018.12.003.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:kapoor2023}{}[4] S. Kapoor and A. Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science," Patterns, vol. 4, no. 9, art. no. 100804, 2023, doi: 10.1016/j.patter.2023.100804.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:geirhos2020}{}[5] R. Geirhos, J.-H. Jacobsen, C. Michaelis, R. Zemel, W. Brendel, M. Bethge, and F. A. Wichmann, ``Shortcut learning in deep neural networks," Nature Machine Intelligence, vol. 2, no. 11, pp. 665-673, 2020, doi: 10.1038/s42256-020-00257-z.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:selvaraju2017}{}[6] R. R. Selvaraju et al., ``Grad-CAM: Visual explanations from deep networks via gradient-based localization," in Proc. IEEE Int. Conf. Comput. Vis. (ICCV), 2017, pp. 618-626, doi: 10.1109/ICCV.2017.74.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:sundararajan2017}{}[7] M. Sundararajan, A. Taly, and Q. Yan, ``Axiomatic attribution for deep networks," in Proc. 34th Int. Conf. Mach. Learn. (ICML), PMLR 70, 2017, pp. 3319-3328.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:tjoa2021}{}[8] E. Tjoa and C. Guan, ``A survey on explainable artificial intelligence (XAI): Toward medical XAI," IEEE Trans. Neural Netw. Learn. Syst., vol. 32, no. 11, pp. 4793-4813, 2021, doi: 10.1109/TNNLS.2020.3027314.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:pcos2026}{}[9] M. A. Rahaman, S. N. Tousif, and S. F. Sadik, ``Leakage-aware explainable deep learning for polycystic ovary syndrome detection from ultrasound images: A duplicate-audited benchmark," in Proc. 2026 Int. Conf. Technology Research \& Innovation (ICTRI 2026), New York, USA, 2026. (Companion manuscript, submitted.)\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:skin2026}{}[10] M. A. Rahaman, S. N. Tousif, and S. F. Sadik, ``LesionMask-XAI: Leakage-aware skin lesion segmentation, prediction and classification with mask-guided deep learning and explanation-consistency auditing," in Proc. 2026 Int. Conf. Technology Research \& Innovation (ICTRI 2026), New York, USA, 2026. (Companion manuscript, submitted.)\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:ganglion2026}{}[11] M. A. Rahaman and S. N. Tousif, ``GanglionXAI: Leakage-aware ganglion cyst detection from ultrasound with sonographic-feature fusion and explanation-consistency auditing on a synthetic phantom benchmark," in Proc. 2026 Int. Conf. Technology Research \& Innovation (ICTRI 2026), New York, USA, 2026. (Companion manuscript, submitted.)\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:deepstrokeguard2026}{}[12] S. A. Mahmud, M. S. Ahmed, M. F. Jaman, M. A. Rahaman, M. M. Islam, and S. F. Sadik, ``DeepStrokeGuard: Explainable and deployable deep learning for brain stroke detection with class imbalance handling," in Proc. 2026 Int. Conf. Power, Electronics, Communications, Computing, and Intelligent Infrastructure (PECCII 2026), IEEE, 2026, doi: 10.1109/PECCII70991.2026.11661895.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:he2016}{}[13] K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition," in Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR), 2016, pp. 770-778, doi: 10.1109/CVPR.2016.90.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:tan2019}{}[14] M. Tan and Q. V. Le, ``EfficientNet: Rethinking model scaling for convolutional neural networks," in Proc. 36th Int. Conf. Mach. Learn. (ICML), PMLR 97, 2019, pp. 6105-6114.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:huang2017}{}[15] G. Huang, Z. Liu, L. van der Maaten, and K. Q. Weinberger, ``Densely connected convolutional networks," in Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR), 2017, pp. 4700-4708, doi: 10.1109/CVPR.2017.243.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:cogniguard2026}{}[16] S. F. Sadik, F. J. Safa, M. P. Hasan, M. F. Mahamud, M. M. Uday, and M. A. Rahaman, ``CogniGuard-ML: A leakage-resistant explainable AutoML framework for early cognitive function decline risk prediction using population health data," in Proc. 2026 IEEE 29th Int. Conf. Comput. Inf. Technol. (ICCIT 2026), 2026, Paper ID 264.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:nickparvar2021}{}[17] M. Nickparvar, ``Brain tumor MRI dataset," Kaggle dataset, 2021. [Online]. Available: https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:cheng2015}{}[18] J. Cheng, ``Brain tumor dataset," figshare, 2017, doi: 10.6084/m9.figshare.1512427.v5.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:zuiderveld1994}{}[19] K. Zuiderveld, ``Contrast limited adaptive histogram equalization," in Graphics Gems IV. San Diego, CA, USA: Academic Press, 1994, pp. 474-485.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:dalal2005}{}[20] N. Dalal and B. Triggs, ``Histograms of oriented gradients for human detection," in Proc. IEEE Comput. Soc. Conf. Comput. Vis. Pattern Recognit. (CVPR), vol. 1, 2005, pp. 886-893, doi: 10.1109/CVPR.2005.177.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:ojala2002}{}[21] T. Ojala, M. Pietikainen, and T. Maenpaa, ``Multiresolution gray-scale and rotation invariant texture classification with local binary patterns," IEEE Trans. Pattern Anal. Mach. Intell., vol. 24, no. 7, pp. 971-987, 2002, doi: 10.1109/TPAMI.2002.1017623.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:haralick1973}{}[22] R. M. Haralick, K. Shanmugam, and I. Dinstein, ``Textural features for image classification," IEEE Trans. Syst. Man Cybern., vol. SMC-3, no. 6, pp. 610-621, 1973, doi: 10.1109/TSMC.1973.4309314.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:cortes1995}{}[23] C. Cortes and V. Vapnik, ``Support-vector networks," Mach. Learn., vol. 20, no. 3, pp. 273-297, 1995, doi: 10.1007/BF00994018.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:breiman2001}{}[24] L. Breiman, ``Random forests," Mach. Learn., vol. 45, no. 1, pp. 5-32, 2001, doi: 10.1023/A:1010933404324.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:friedman2001}{}[25] J. H. Friedman, ``Greedy function approximation: A gradient boosting machine," Ann. Stat., vol. 29, no. 5, pp. 1189-1232, 2001, doi: 10.1214/aos/1013203451.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:cover1967}{}[26] T. Cover and P. Hart, ``Nearest neighbor pattern classification," IEEE Trans. Inf. Theory, vol. 13, no. 1, pp. 21-27, 1967, doi: 10.1109/TIT.1967.1053964.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:codemixed2026}{}[27] M. F. Jaman, S. A. Mahmud, M. A. Rahaman, M. M. Islam, S. S. Shouma, and S. Ahmed, ``Code-mixed Bangla-English sentiment and emotion analysis in YouTube news comments: A tailored machine learning approach," in Proc. ICEFRONT 2026, Mawlana Bhashani Science and Technology University (MBSTU), Bangladesh, 2026, Paper ID 327. (Accepted.)\par\vspace{1pt}
+\end{document}
